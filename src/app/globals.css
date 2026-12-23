@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f8f7f4;
+  --paper-alt: #f0eee8;
+  --surface: #ffffff;
+  --ink: #16181d;
+  --ink-muted: #525864;
+  --line: #e2dfd6;
+  --accent: #183b4e;
+  --accent-hover: #0f2938;
+  --accent-soft: #e7eff3;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-public-sans), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Taste Skill: Title weight & tracking */
+.ts-title {
+  font-weight: 630;
+  letter-spacing: -0.025em;
+}
+
+/* Taste Skill: Opening grid layout (.ts-script) */
+.ts-script {
+  box-sizing: border-box;
+  display: grid;
+  isolation: isolate;
+  --space: clamp(min(1.25rem, 6vw), 3.6vw, 4.5rem);
+  padding: var(--space);
+  gap: clamp(0.85rem, 1.65vw, 2rem);
+  align-items: center;
+  grid-template-columns: 1fr 3fr 2fr 1fr;
+  grid-template-rows: auto auto auto;
+  grid-template-areas:
+    ". title menu ."
+    ". context work ."
+    ". action . .";
+}
+
+.ts-script > * {
+  margin: 0;
+  min-inline-size: 0;
+}
+
+.ts-script > .title {
+  grid-area: title;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  font-size: clamp(1.9rem, 3.1vw, 3.6rem);
+  font-weight: 630;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
+  align-self: end;
+}
+
+.ts-script > .menu {
+  grid-area: menu;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 1.25rem;
+  font-size: clamp(0.95rem, 0.82rem + 0.3vw, 1.15rem);
+  font-weight: 500;
+  line-height: 1.25;
+  justify-content: end;
+}
+
+.ts-script > .menu > [rel~="home"] {
+  font-size: clamp(1.2rem, 1rem + 0.55vw, 1.75rem);
+  font-weight: 680;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.ts-script > .context {
+  grid-area: context;
+  max-inline-size: 42ch;
+  font-size: clamp(1.1rem, 1.45vw, 1.45rem);
+  line-height: 1.45;
+  color: var(--ink-muted);
+  align-self: start;
+}
+
+.ts-script > .work {
+  grid-area: work;
+  align-self: end;
+}
+
+.ts-script > .action {
+  grid-area: action;
+  justify-self: start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .ts-script {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto auto;
+    grid-template-areas:
+      "menu"
+      "title"
+      "context"
+      "work"
+      "action";
+  }
+
+  .ts-script > .menu {
+    justify-content: start;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+}
+
+/* Taste Skill: Signature .ts-button */
+.ts-button {
+  --ts-fill: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  min-height: 3.35em;
+  padding: 0.78em 1.75em;
+  border: 0;
+  border-radius: 999px;
+  color: var(--ts-fill);
+  background: transparent;
+  text-decoration: none;
+  font-size: 1rem;
+  font-weight: 590;
+  line-height: 1.28;
+  cursor: pointer;
+}
+
+.ts-button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ts-button::before {
+    transition: transform 230ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  .ts-button:hover::before {
+    transform: rotate(-2.5deg) scale(1.03);
+  }
+}
+
+.ts-button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
